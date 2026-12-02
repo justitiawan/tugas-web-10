@@ -1,0 +1,54 @@
+-- database/mysql.sql  (opsional, aplikasi juga membuat tabel otomatis)
+CREATE DATABASE IF NOT EXISTS kantinku CHARACTER SET utf8mb4;
+USE kantinku;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(64) NOT NULL,
+    email VARCHAR(120) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(10) NOT NULL DEFAULT 'user',
+    saldo INT NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS menu (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(64) NOT NULL,
+    kategori VARCHAR(20) NOT NULL,
+    harga INT NOT NULL,
+    stok INT NOT NULL,
+    deskripsi VARCHAR(150) NOT NULL DEFAULT ''
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS pesanan (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    kode_order VARCHAR(30) NOT NULL UNIQUE,
+    user_id INT UNSIGNED NOT NULL,
+    subtotal INT NOT NULL,
+    diskon INT NOT NULL,
+    biaya_layanan INT NOT NULL,
+    total INT NOT NULL,
+    kode_promo VARCHAR(20) NOT NULL DEFAULT '',
+    metode VARCHAR(20) NOT NULL DEFAULT '',
+    referensi_bayar VARCHAR(40) NOT NULL DEFAULT '',
+    status VARCHAR(12) NOT NULL DEFAULT 'pending',
+    created_at DATETIME NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS pesanan_item (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    pesanan_id INT UNSIGNED NOT NULL,
+    menu_id INT UNSIGNED NOT NULL,
+    nama VARCHAR(64) NOT NULL,
+    harga INT NOT NULL,
+    qty INT NOT NULL,
+    FOREIGN KEY (pesanan_id) REFERENCES pesanan(id) ON DELETE CASCADE
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS percobaan_login (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    kunci VARCHAR(190) NOT NULL,
+    waktu INT NOT NULL
+) CHARACTER SET utf8mb4;

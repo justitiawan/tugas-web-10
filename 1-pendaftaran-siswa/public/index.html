@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beranda | PPDB SMA Harapan Bangsa</title>
+    <meta name="description" content="Aplikasi pendaftaran siswa baru SMA Harapan Bangsa (fiktif) dibuat dengan PHP dan database.">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script src="/assets/js/beranda.js" defer></script>
+</head>
+<body>
+<a class="lompat" href="#isi">Lompat ke konten</a>
+
+<header class="navbar">
+    <div class="wadah navbar-isi">
+        <a class="logo" href="/">
+            <span class="logo-ikon">P</span>
+            <span>PPDB <strong>Harapan</strong></span>
+        </a>
+        <button class="tombol-menu" id="tombolMenu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menuUtama">&#9776;</button>
+        <nav class="menu" id="menuUtama">
+            <a href="/" class="aktif">Beranda</a>
+            <a href="/pendaftar">Data Pendaftar</a>
+            <a href="/daftar">Daftar Baru</a>
+            <a href="/panduan">Panduan</a>
+        </nav>
+    </div>
+</header>
+
+<main id="isi" class="wadah halaman">
+    <section class="hero">
+        <p class="kicker">Penerimaan peserta didik baru</p>
+        <h1>Masuk SMA impian, mulai dari sini.</h1>
+        <p>Isi formulir, simpan ke database, lalu kelola data calon siswa SMA Harapan Bangsa dalam satu tempat. Backend memakai PHP dan database MySQL lewat PDO.</p>
+        <div class="aksi-form">
+            <a class="tombol tombol-putih" href="/daftar">Daftar sekarang</a>
+            <a class="tombol" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4)" href="/pendaftar">Lihat data pendaftar</a>
+        </div>
+    </section>
+
+    <section class="grid-statistik" aria-label="Ringkasan">
+        <div class="kartu statistik">
+            <span>Total pendaftar</span>
+            <strong id="statTotal">...</strong>
+            <small>Di ruang demo Anda</small>
+        </div>
+        <div class="kartu statistik">
+            <span>Pendaftar hari ini</span>
+            <strong id="statHariIni">...</strong>
+            <small>Zona waktu WIB</small>
+        </div>
+        <div class="kartu statistik">
+            <span>Peminatan</span>
+            <strong id="statProgram">3</strong>
+            <small>IPA, IPS, dan Bahasa</small>
+        </div>
+    </section>
+
+    <section class="kartu tabel-kartu">
+        <div class="judul-sebaris" style="padding:20px 24px 4px">
+            <div>
+                <h2>Pendaftar terbaru</h2>
+                <p class="redup">Enam pendaftaran terakhir yang diambil dari database.</p>
+            </div>
+            <a href="/pendaftar">Lihat semua &rarr;</a>
+        </div>
+        <div class="tabel-bungkus">
+            <table>
+                <thead>
+                    <tr><th>Pendaftar</th><th>Sekolah asal</th><th>Peminatan</th><th>Tanggal daftar</th></tr>
+                </thead>
+                <tbody id="isiTerbaru">
+                    <tr><td colspan="4" class="redup">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="grid-dua">
+        <div class="kartu">
+            <h2>Pilihan peminatan</h2>
+            <ul class="daftar-program" id="daftarProgram">
+                <li><span>Ilmu Pengetahuan Alam</span><strong>IPA</strong></li>
+                <li><span>Ilmu Pengetahuan Sosial</span><strong>IPS</strong></li>
+                <li><span>Bahasa dan Budaya</span><strong>BHS</strong></li>
+            </ul>
+        </div>
+        <div class="kartu">
+            <h2>Alurnya sederhana</h2>
+            <ol class="langkah">
+                <li>Isi formulir pendaftaran.</li>
+                <li>PHP memeriksa isian di server.</li>
+                <li>Data disimpan ke database lewat PDO.</li>
+                <li>Kelola data: lihat, edit, atau hapus.</li>
+            </ol>
+            <a class="tombol tombol-putih" href="/panduan">Baca panduan</a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="wadah footer-isi">
+        <span>&copy; 2026 PPDB SMA Harapan Bangsa</span>
+        <span>Aplikasi demo pembelajaran PHP. Semua data bersifat fiktif.</span>
+    </div>
+</footer>
+</body>
+</html>

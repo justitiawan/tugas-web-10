@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beranda | KantinKu</title>
+    <meta name="description" content="KantinKu: pre-order makanan kantin kampus tanpa antre. Aplikasi demo PHP dan MySQL.">
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script src="/assets/js/app.js" defer></script>
+    <script src="/assets/js/beranda.js" defer></script>
+</head>
+<body>
+<a class="lompat" href="#isi">Lompat ke konten</a>
+<header class="navbar">
+    <div class="wadah navbar-isi">
+        <a class="logo" href="/"><span class="logo-ikon">K</span><span>Kantin<strong>Ku</strong></span></a>
+        <button class="tombol-menu" id="tombolMenu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menuUtama">&#9776;</button>
+        <nav class="menu" id="menuUtama">
+            <a href="/" class="aktif">Beranda</a>
+            <a href="/menu">Menu</a>
+            <a href="/keranjang">Keranjang <span class="badge-keranjang" id="badgeKeranjang">0</span></a>
+            <span id="menuAkun" class="menu-akun">
+                <a href="/login">Masuk</a>
+                <a href="/register">Daftar</a>
+            </span>
+        </nav>
+    </div>
+</header>
+
+<main id="isi" class="wadah halaman">
+    <section class="hero">
+        <p class="kicker">Pre-order kantin kampus</p>
+        <h1>Pesan dulu, ambil tanpa antre.</h1>
+        <p>Pilih menu favoritmu, bayar lewat saldo, QRIS, atau Virtual Account, lalu ambil pesananmu saat sudah siap.</p>
+        <div class="aksi-form">
+            <a class="tombol tombol-oranye" href="/menu">Lihat menu</a>
+            <a class="tombol tombol-putih" href="/register">Buat akun</a>
+        </div>
+    </section>
+
+    <section class="judul-sebaris" style="margin-bottom:12px">
+        <div>
+            <h2>Menu populer</h2>
+            <p class="redup">Diambil langsung dari database lewat endpoint <code>/api-menu</code>.</p>
+        </div>
+        <a href="/menu">Lihat semua &rarr;</a>
+    </section>
+    <div class="grid-menu" id="menuPopuler" style="margin-bottom:24px">
+        <p class="redup">Memuat menu...</p>
+    </div>
+
+    <section class="fitur-grid" aria-label="Fitur">
+        <div class="kartu"><h3>Akun aman</h3><p class="redup">Password di-hash dengan bcrypt, login memakai token JWT, dan percobaan login dibatasi.</p></div>
+        <div class="kartu"><h3>Hitung otomatis</h3><p class="redup">Subtotal, kode promo, biaya layanan, dan stok dihitung di server dalam satu transaksi database.</p></div>
+        <div class="kartu"><h3>Payment gateway</h3><p class="redup">Simulasi pembayaran QRIS dan Virtual Account dengan webhook bertanda tangan HMAC.</p></div>
+    </section>
+
+    <section class="kartu">
+        <h2>Coba dengan akun demo</h2>
+        <p class="redup">Pembeli: <strong>user@kantinku.test</strong> / user123 &middot; Admin: <strong>admin@kantinku.test</strong> / admin123</p>
+        <p class="redup">Kode promo untuk dicoba: <strong>HEMAT10</strong> dan <strong>KANTIN5</strong>.</p>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="wadah footer-isi">
+        <span>&copy; 2026 KantinKu</span>
+        <span>Aplikasi demo pembelajaran. Pembayaran hanya simulasi, tidak ada uang sungguhan.</span>
+    </div>
+</footer>
+</body>
+</html>
